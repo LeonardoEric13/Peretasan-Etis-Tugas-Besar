@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Si Selidik</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="decor-blob decor-left"></div>
+    <div class="decor-blob decor-right"></div>
+
+    <nav>
+        <div class="container nav-container centered">
+            <div class="logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <circle cx="12" cy="11" r="3"/>
+                    <line x1="12" y1="11" x2="12" y2="11.01"/> </svg>
+                <span>Si Selidik</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Lihat isi file .exe & .dll<br>dengan detail</h1>
+            <p class="hero-subtitle">Analisis struktur PE, cek VirusTotal, dan deteksi anomali secara lokal</p>
+            
+            <div id="upload-area">
+                <input type="file" id="file-input" accept=".exe,.dll" hidden>
+                <label for="file-input" class="cta-button">Pilih File Untuk Dianalisis</label>
+                <p class="drop-text">atau seret file langsung ke sini</p>
+            </div>
+
+            <div id="loading" hidden>
+                <div class="spinner"></div>
+                <p style="color: #cbd5e1;">Sedang membaca struktur file...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-wave">
+        <div class="container">
+            
+            <div id="result-container" hidden>
+                <div class="file-info-header">
+                    <div class="file-identity">
+                        <div class="file-icon-box" id="file-icon-display">
+                            </div>
+                        <div class="file-text">
+                            <h2 id="file-name">Nama File</h2>
+                            <p id="file-size">Ukuran</p>
+                        </div>
+                    </div>
+                    
+                    <button id="reset-btn">Analisis File Lain</button>
+                </div>
+
+                <div class="summary-grid">
+                    <div id="vt-summary" class="summary-box">
+                        <h3>Laporan VirusTotal</h3>
+                        <p id="vt-summary-text">-</p>
+                    </div>
+                    <div id="heuristic-summary" class="summary-box">
+                        <h3>Skor Risiko</h3>
+                        <p><strong id="heuristic-score">0</strong> (<span id="heuristic-level"></span>)</p>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="tab-headers">PE Headers</button>
+                    <button class="tab-button" data-tab="tab-sections">Sections</button>
+                    <button class="tab-button" data-tab="tab-imports">Imports</button>
+                    <button class="tab-button" data-tab="tab-threats">Ancaman</button>
+                    <button class="tab-button" data-tab="tab-ml">Machine Learning Features</button>
+                </div>
+
+                <div class="tab-content-wrapper">
+                    <div id="tab-headers" class="tab-content active"></div>
+                    <div id="tab-sections" class="tab-content"></div>
+                    <div id="tab-imports" class="tab-content"></div>
+                    <div id="tab-threats" class="tab-content"></div>
+                    <div id="tab-ml" class="tab-content"></div>
+                </div>
+            </div>
+
+            <div id="features-grid">
+                <div class="feature-item">
+                    <div class="icon-bg">🔎</div>
+                    <h3>Deep Dive Analysis</h3>
+                    <p>Membongkar Dos Header, File Header, dan Optional Header</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-bg">🛡️</div>
+                    <h3>Threat Detection</h3>
+                    <p>Integrasi otomatis dengan database VirusTotal untuk cek hash file</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-bg">📈</div>
+                    <h3>Entropy Check</h3>
+                    <p>Mendeteksi section yang terenkripsi atau dipacking (ciri malware)</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script type="module" src="static/js/main.js"></script>
+</body>
+</html>
